@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import styles from '../layout.module.css';
 import { NotificationProvider } from './notification-center';
 import { AuthProvider, useAuth } from './auth-provider';
@@ -36,6 +36,13 @@ function ShellBody({ children }) {
 
   const isLoginPage = pathname.startsWith('/login');
 
+  useEffect(() => {
+    if (!isLoginPage && !loading && !user) {
+      const nextPath = pathname || '/';
+      router.replace(`/login?next=${encodeURIComponent(nextPath)}`);
+    }
+  }, [isLoginPage, loading, pathname, router, user]);
+
   const handleLogout = async () => {
     await logout();
     router.replace('/login');
@@ -65,6 +72,14 @@ function ShellBody({ children }) {
     return (
       <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', color: '#334155', fontWeight: 600 }}>
         Cargando sesion...
+      </div>
+    );
+  }
+
+  if (!user) {
+    return (
+      <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', color: 'var(--text-muted)', fontWeight: 600 }}>
+        Redirigiendo al inicio de sesion...
       </div>
     );
   }
