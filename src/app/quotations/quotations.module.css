@@ -1,0 +1,573 @@
+/* ─── Quote Card (list view) ─────────────────────────────────────────── */
+.quoteCard {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #0ea5e9;
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.quoteCard:hover {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+  transform: translateY(-2px);
+  border-color: #bae6fd;
+}
+
+.quoteCardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.quoteIdRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.quoteId {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: 0.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.quoteDate {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #94a3b8;
+}
+
+.quoteCardMiddle {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.companyBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.companyName {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.nit {
+  font-size: 0.8rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.contactName {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.quoteStats {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-shrink: 0;
+}
+
+.quoteStat {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.quoteTotal {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.5px;
+}
+
+.quoteNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: #64748b;
+  background: #f8fafc;
+  padding: 0.6rem 0.85rem;
+  border-radius: 8px;
+  border-left: 3px solid #e2e8f0;
+  font-style: italic;
+}
+
+/* ─── Status Badges ─────────────────────────────────────────────────── */
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.statusDraft {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+.statusSent {
+  background: #fffbeb;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.statusAccepted {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.statusRejected {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+/* ─── Stats row in header ────────────────────────────────────────────── */
+.statsRow {
+  display: flex;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.6rem 1.2rem;
+  min-width: 80px;
+}
+
+.statNum {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1;
+}
+
+.statLabel {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 0.2rem;
+}
+
+/* ─── Detail Panel ───────────────────────────────────────────────────── */
+.detailPanel {
+  max-width: 800px !important;
+}
+
+.detailHeaderLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.detailId {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: 0.5px;
+}
+
+.detailCompany {
+  font-size: 0.9rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* ─── Detail Info Grid ───────────────────────────────────────────────── */
+.detailInfoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.detailInfoItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.detailInfoLabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.detailInfoValue {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.totalValue {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #0ea5e9;
+}
+
+/* ─── Status Editor ──────────────────────────────────────────────────── */
+.statusEditor {
+  margin-bottom: 1.75rem;
+}
+
+.statusEditorRow {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.statusSelect {
+  flex: 1;
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  border: 2px solid #e2e8f0;
+  background: #fff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #0f172a;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2394a3b8%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem top 50%;
+  background-size: 0.6rem auto;
+  padding-right: 2.5rem;
+}
+
+.statusSelect:focus {
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 4px #e0f2fe;
+}
+
+/* ─── Notes ──────────────────────────────────────────────────────────── */
+.notesBlock {
+  margin-bottom: 1.75rem;
+}
+
+.notesText {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 3px solid #0ea5e9;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+  font-style: italic;
+}
+
+/* ─── Samples section ────────────────────────────────────────────────── */
+.samplesSection {
+  margin-bottom: 1.5rem;
+}
+
+.sampleBlock {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+}
+
+.sampleHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1rem 1.25rem;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  gap: 1rem;
+}
+
+.sampleMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.sampleName {
+  font-weight: 700;
+  font-size: 0.975rem;
+  color: #0f172a;
+}
+
+.processBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+  padding: 0.2rem 0.65rem;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.refBadge {
+  display: inline-flex;
+  align-items: center;
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+  padding: 0.2rem 0.65rem;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.sampleSubtotal {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0f172a;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ─── 3-column tests table ───────────────────────────────────────────── */
+.testsTable {
+  width: 100%;
+}
+
+.testsHeader {
+  display: grid;
+  grid-template-columns: 2fr 2fr 1fr;
+  padding: 0.65rem 1rem;
+  background: #0f172a;
+  gap: 0.75rem;
+}
+
+.twoColHeader {
+  grid-template-columns: 3fr 1fr;
+}
+
+.thRetilap,
+.thLumi,
+.thPrice {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #7dd3fc;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.thPrice {
+  text-align: right;
+}
+
+.testsRow {
+  display: grid;
+  grid-template-columns: 2fr 2fr 1fr;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid #f1f5f9;
+  align-items: start;
+}
+
+.twoColRow {
+  grid-template-columns: 3fr 1fr;
+}
+
+.rowAlt {
+  background: #f8fafc;
+}
+
+.tdRetilap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.retilapBullet {
+  font-size: 0.84rem;
+  color: #475569;
+  line-height: 1.4;
+}
+
+.noBullet {
+  font-size: 0.84rem;
+  color: #cbd5e1;
+}
+
+.tdLumi {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.4;
+}
+
+.tdPrice {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0f172a;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+}
+
+.discountBadge {
+  background: #ecfdf5;
+  color: #059669;
+  border: 1px solid #a7f3d0;
+  padding: 0.1rem 0.4rem;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.tableFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: #f1f5f9;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #475569;
+  border-top: 2px solid #e2e8f0;
+}
+
+/* ─── Grand Total ─────────────────────────────────────────────────────── */
+.grandTotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0f172a;
+  color: white;
+  padding: 1.25rem 1.5rem;
+  border-radius: 12px;
+  margin-top: 1.5rem;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.grandTotalValue {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #38bdf8;
+}
+
+html[data-theme='dark'] .quoteCard,
+html[data-theme='dark'] .detailInfoGrid,
+html[data-theme='dark'] .sampleBlock {
+  background: var(--card-surface);
+  border-color: var(--card-border);
+}
+
+html[data-theme='dark'] .quoteCard:hover {
+  border-color: #2f5f8a;
+}
+
+html[data-theme='dark'] .quoteId,
+html[data-theme='dark'] .companyName,
+html[data-theme='dark'] .quoteTotal,
+html[data-theme='dark'] .detailId,
+html[data-theme='dark'] .detailInfoValue,
+html[data-theme='dark'] .sampleName,
+html[data-theme='dark'] .tdLumi,
+html[data-theme='dark'] .tdPrice,
+html[data-theme='dark'] .sampleSubtotal {
+  color: var(--text-main);
+}
+
+html[data-theme='dark'] .quoteDate,
+html[data-theme='dark'] .nit,
+html[data-theme='dark'] .contactName,
+html[data-theme='dark'] .quoteStat,
+html[data-theme='dark'] .detailCompany,
+html[data-theme='dark'] .detailInfoLabel,
+html[data-theme='dark'] .retilapBullet,
+html[data-theme='dark'] .tableFooter {
+  color: var(--text-muted);
+}
+
+html[data-theme='dark'] .quoteNote,
+html[data-theme='dark'] .notesText,
+html[data-theme='dark'] .statusSelect,
+html[data-theme='dark'] .sampleHeader,
+html[data-theme='dark'] .rowAlt,
+html[data-theme='dark'] .tableFooter,
+html[data-theme='dark'] .statItem {
+  background: var(--card-soft);
+  border-color: var(--card-border);
+}
+
+html[data-theme='dark'] .statusSelect {
+  color: var(--text-main);
+}
+
+html[data-theme='dark'] .statusSelect:focus {
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+html[data-theme='dark'] .testsHeader {
+  background: #12253f;
+}
+
+html[data-theme='dark'] .testsRow {
+  border-bottom-color: var(--card-border);
+}
+
+html[data-theme='dark'] .thRetilap,
+html[data-theme='dark'] .thLumi,
+html[data-theme='dark'] .thPrice {
+  color: #8fd1ff;
+}
+
+html[data-theme='dark'] .noBullet {
+  color: #5f7394;
+}
+
+html[data-theme='dark'] .statNum {
+  color: var(--text-main);
+}
+
+html[data-theme='dark'] .statLabel {
+  color: var(--text-muted);
+}

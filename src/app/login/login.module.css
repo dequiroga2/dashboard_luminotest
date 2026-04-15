@@ -1,0 +1,258 @@
+.loginPage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.2rem;
+  background:
+    radial-gradient(48rem 26rem at 86% -6%, rgba(14, 165, 233, 0.2), transparent 60%),
+    radial-gradient(36rem 22rem at 12% 102%, rgba(56, 189, 248, 0.15), transparent 60%),
+    linear-gradient(165deg, var(--bg-color), var(--bg-surface));
+}
+
+.loginShell {
+  width: 100%;
+  max-width: 1020px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  transform: translateY(0);
+  animation: loginEnter 320ms ease-out;
+}
+
+@keyframes loginEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.heroPanel {
+  position: relative;
+  padding: 2rem 2rem 2.2rem;
+  background:
+    radial-gradient(32rem 18rem at 90% -20%, rgba(56, 189, 248, 0.25), transparent 60%),
+    linear-gradient(140deg, var(--surface-soft), var(--bg-surface));
+  border-right: 1px solid var(--border-color);
+}
+
+.heroTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.8rem;
+}
+
+.logoStack {
+  position: relative;
+  width: 220px;
+  height: 52px;
+}
+
+.logo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 260ms ease, transform 260ms ease;
+}
+
+.logoVisible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.logoHidden {
+  opacity: 0;
+  transform: scale(0.985);
+  pointer-events: none;
+}
+
+.themeToggle {
+  border: 1px solid var(--border-color);
+  background: var(--surface-soft);
+  color: var(--text-main);
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.themeToggle:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 0.28rem 0.72rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.heroTitle {
+  margin: 1rem 0 0.7rem;
+  color: var(--text-main);
+  font-size: clamp(1.45rem, 2.8vw, 2.1rem);
+  line-height: 1.1;
+}
+
+.heroCopy {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.55;
+  max-width: 46ch;
+}
+
+.heroStats {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.heroStat {
+  border: 1px solid var(--border-color);
+  background: var(--surface-elevated);
+  border-radius: 12px;
+  padding: 0.65rem 0.75rem;
+}
+
+.heroStatLabel {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.heroStatValue {
+  margin-top: 0.3rem;
+  color: var(--text-main);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.formPanel {
+  padding: 1.8rem 1.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.formWrap {
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.formTitle {
+  margin: 0;
+  color: var(--text-main);
+  font-size: 1.35rem;
+}
+
+.formSubtitle {
+  margin: 0.5rem 0 1.1rem;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.formGrid {
+  display: grid;
+  gap: 0.78rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.34rem;
+}
+
+.label {
+  color: var(--text-main);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.input {
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  border-radius: 11px;
+  padding: 0.66rem 0.82rem;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+.errorBox {
+  border: 1px solid var(--danger-border);
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-radius: 10px;
+  padding: 0.58rem 0.72rem;
+  font-size: 0.88rem;
+}
+
+.loginButton {
+  margin-top: 0.2rem;
+  border: none;
+  border-radius: 11px;
+  padding: 0.78rem 0.95rem;
+  background: linear-gradient(135deg, #0284c7, #0ea5e9);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.loginButton:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+@media (max-width: 940px) {
+  .loginShell {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+  }
+
+  .heroPanel {
+    border-right: 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .heroStats {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loginShell,
+  .logo,
+  .themeToggle {
+    animation: none;
+    transition: none;
+  }
+}
